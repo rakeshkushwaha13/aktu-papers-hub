@@ -397,7 +397,7 @@ function render(){
  $("semNote").textContent=(yr===1&&!q)?"Year 1 (Semesters 1 and 2) is common to all branches.":"";
  yx.innerHTML="";for(var y=1;y<=4;y++)(function(y){chip(yx,"Year "+y,y===yr&&!q,function(){sem=2*y-1;$("q").value="";render()})})(y);
  sx.innerHTML="";for(var i=2*yr-1;i<=2*yr;i++)(function(n){chip(sx,"Semester "+n,n===sem&&!q,function(){sem=n;$("q").value="";render()})})(i);
- var items=[];for(var s=1;s<=8;s++){if(q||s===sem)names(br,s).forEach(function(n,i){if(!q||n.toLowerCase().indexOf(q)>-1)items.push({n:n,s:s,i:i})})}
+ var items=[];for(var s=1;s<=8;s++){if(q||s===sem)names(br,s).forEach(function(n,i){if(!q||smatch(n,q))items.push({n:n,s:s,i:i})})}
  $("listTitle").textContent=q?"Search results":BR[br]+" \u00b7 Year "+yr+" \u00b7 Semester "+sem;
  list.innerHTML="";
  if(!items.length){list.innerHTML='<div class="empty">No subject matches that search.</div>';return}
@@ -497,10 +497,23 @@ function delFile(k,f,btn){
 /* subject shortcuts */
 var IDX=[];(function(){[1,2].forEach(function(s){names("cse",s).forEach(function(n,i){IDX.push({n:n,b:"cse",s:s,i:i,l:"All branches"})})});
  ["cse","aiml","ece","ee","me","ce"].forEach(function(b){for(var s=3;s<=8;s++)names(b,s).forEach(function(n,i){IDX.push({n:n,b:b,s:s,i:i,l:b==="cse"?"CSE / IT":BR[b]})})})})();
+/* smart search: ignores capitals, extra spaces, symbols; understands short forms like dbms, coa, os, maths */
+var SSTOP={and:1,of:1,for:1,with:1,the:1,to:1,in:1},SCACHE={};
+function snorm(t){return String(t).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim()}
+function sinfo(n){if(SCACHE[n])return SCACHE[n];var w=snorm(n).split(" "),a1="",a2="";w.forEach(function(x){a2+=x[0];if(!SSTOP[x])a1+=x[0]});
+ var al={};al[a1]=1;al[a2]=1;if(/mathematics/.test(n.toLowerCase())){al.maths=1;al.math=1}if(/programming/i.test(n))al.prog=1;if(/object oriented/i.test(n)){al.oop=1;al.oops=1}if(/data structures/i.test(n)){al.dsa=1}if(/database management/i.test(n)){al.dbms=1;al.db=1}if(/theory of automata/i.test(n)){al.toc=1;al.flat=1;al.tafl=1}if(/computer networks/i.test(n))al.network=1;if(/operating systems/i.test(n))al.operating=1
+ return SCACHE[n]={w:w,al:al,full:w.join(" ")}}
+function smatch(n,q){var t=snorm(q);if(!t)return 1;var I=sinfo(n),sc=0,ok=true;
+ t.split(" ").forEach(function(k){var best=0;
+  if(I.al[k])best=4;
+  else if(I.w.some(function(x){return x.indexOf(k)===0}))best=3;
+  else if(k.length>=3&&I.full.indexOf(k)>-1)best=2;
+  if(!best)ok=false;sc+=best});
+ return ok?sc:0}
 function hideSug(){$("sug").style.display="none"}
 function jump(e){br=e.b;sem=e.s;$("q").value="";hideSug();render();var c=$("list").children[e.i];if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("hl")}}
 function showSug(){var v=$("q").value.trim().toLowerCase(),sg=$("sug");sg.innerHTML="";if(!v){hideSug();return}
- var m=IDX.filter(function(e){return e.n.toLowerCase().indexOf(v)>-1}).slice(0,6);sg._m=m;if(!m.length){hideSug();return}
+ var m=IDX.map(function(e){return{e:e,sc:smatch(e.n,v)}}).filter(function(x){return x.sc>0}).sort(function(a,b){return b.sc-a.sc}).map(function(x){return x.e}).slice(0,8);sg._m=m;if(!m.length){hideSug();return}
  m.forEach(function(e){var b=document.createElement("button");b.type="button";b.innerHTML="<span></span><small></small>";b.firstChild.textContent=e.n;b.lastChild.textContent=e.l+" \u00b7 Semester "+e.s;b.onclick=function(){jump(e)};sg.appendChild(b)});
  sg.style.display="block"}
 $("q").addEventListener("input",showSug);
