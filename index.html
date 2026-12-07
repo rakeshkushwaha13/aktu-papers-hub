@@ -207,6 +207,24 @@ html{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}
 #phDlg .badge{color:var(--gold);background:rgba(217,165,33,.22)}
 @keyframes zoomIn{from{transform:scale(.3);opacity:0}}
 @keyframes fadeUp{from{transform:translateY(14px);opacity:0}}
+.slot.pyqb{grid-column:1/-1;background:var(--gold);color:#14213d;border:0;cursor:pointer;font:700 15px Mukta,sans-serif;padding:11px 8px;transition:transform .15s,filter .15s}
+.slot.pyqb:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#pyDlg{width:min(640px,96vw);max-height:92dvh;overflow:auto}
+.pyg{display:grid;grid-template-columns:84px 1fr 1fr;gap:8px;margin-top:6px}
+.pyg .h{font:700 13px Sora,sans-serif;color:var(--muted);text-align:center;padding:4px 0}
+.pyg .yl{display:grid;place-items:center;font:700 14px Sora,sans-serif;color:var(--text);background:var(--bg);border-radius:10px}
+.pyg .cell{min-width:0}.pyall{margin-bottom:6px}
+#pdfDlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#1b2536;color:#fff;overflow:hidden}
+#pdfDlg[open]{display:flex;flex-direction:column}
+.pvbar{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#0b2545;border-bottom:3px solid var(--gold);flex-wrap:wrap}
+.pvbar b{flex:1;min-width:120px;font:700 15px Sora,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvbar span{font-size:14px;color:#cfe0f5}
+.pvbar button{border:0;border-radius:8px;padding:7px 14px;font:700 15px Mukta,sans-serif;cursor:pointer;background:#13a89e;color:#fff}
+.pvbar button.g{background:var(--gold);color:#14213d}
+#pvBody{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;-webkit-overflow-scrolling:touch}
+#pvBody>div{margin:0 auto;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#pvBody canvas{display:block}
+.pvmsg{color:#cfe0f5;text-align:center;margin:auto}
 .bnav{display:none}
 @media(max-width:640px){
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
@@ -324,6 +342,8 @@ dialog input{font:inherit;padding:10px 12px;border:1.5px solid var(--line);borde
 <details style="font-size:14px;color:var(--muted)"><summary>How to make a token</summary>GitHub, then Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token. Repository access: only this repository. Permissions: Contents, Read and write. Never share the token. Do not tick "Keep me unlocked" on a public computer.</details>
 </form></dialog>
 <dialog id="phDlg" aria-labelledby="phName"><form method="dialog"><img id="phImg" alt=""><h2 id="phName"></h2><span class="badge">ADMIN</span><button class="btn" id="phX" type="button">Close</button></form></dialog>
+<dialog id="pdfDlg" aria-label="PDF reader"><div class="pvbar"><b id="pvT">PDF</b><span id="pvPg"></span><button id="pvM" type="button" aria-label="Zoom out">-</button><button id="pvP" type="button" aria-label="Zoom in">+</button><button class="g" id="pvD" type="button">Download</button><button id="pvX" type="button">Close</button></div><div id="pvBody"></div></dialog>
+<dialog id="pyDlg" aria-labelledby="pyT"><form method="dialog"><h2 id="pyT"></h2><p class="note" id="pyS" style="margin:0"></p><div id="pyBox"></div><button class="btn" id="pyX" type="button">Close</button></form></dialog>
 <div id="toast" role="status"></div>
 <script type="application/json" id="state">{"files":{"aiml-3-1-pyq":{"id":"3f6f3b947d5e76ba106e9e103142f60e","name":"25.pdf"},"cse-3-1-pyq":{"id":"dd5a96bf5ea83d2d7026b1b9bd60a71d","name":"25.pdf"}},"notes":[]}</script>
 <script>
@@ -344,7 +364,7 @@ var br="cse",sem=3,admin=false,AS=null,AP=null,session=null,amode="in",mem={};
 var $=function(i){return document.getElementById(i)};
 function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},3600)}
 function names(b,s){return (s<3?COM[s]:SUB[b][s]).split("|")}
-function fname(slot){return slot==="pyq"?"pyq":slot==="syl"?"syllabus":slot==="qtm"?"quantum":"unit"+slot.slice(1)}
+function fname(slot){return slot==="pyq"?"pyq":slot==="syl"?"syllabus":slot==="qtm"?"quantum":slot[0]==="y"?"pyq-20"+slot.slice(1,3)+"-"+slot.slice(3,5)+(slot[5]==="o"?"-odd":"-even"):"unit"+slot.slice(1)}
 function key(b,s,i,slot){return "pdfs/"+(s<3?"common":b)+"/sem"+s+"/"+slug(names(b,s)[i])+"/"+fname(slot)+".pdf"}
 function chip(box,label,on,fn){var b=document.createElement("button");b.textContent=label;b.setAttribute("aria-pressed",String(on));b.onclick=fn;box.appendChild(b)}
 function slug(t){return t.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
@@ -359,17 +379,14 @@ function tree(){if(TP)return TP;
 function chk(path,cb){if(path in AV){cb(AV[path]);return}
  tree().then(function(t){if(t){AV[path]=!!t[path];cb(AV[path]);return}
   fetch(path,{method:"HEAD"}).then(function(r){AV[path]=r.ok;cb(r.ok)}).catch(function(){AV[path]=false;cb(false)})})}
-function cell(k,label,cls){
+function cell(k,label,cls,title){
  var c=document.createElement("div");c.className="cell";
  function paint(ok){c.innerHTML="";var e;
-  if(ok){e=document.createElement("a");e.href=k;e.target="_blank";e.rel="noopener";e.className="slot on "+cls;e.textContent=label;;c.appendChild(e);
+  if(ok){e=document.createElement("a");e.href=k;e.className="slot on "+cls;e.textContent=label;e.onclick=function(ev){if(ev.ctrlKey||ev.metaKey)return;ev.preventDefault();openPdf(k,title||label)};c.appendChild(e);
    var d=document.createElement("button");d.type="button";d.className="dlb";d.title="Download PDF";d.setAttribute("aria-label","Download "+label);d.textContent="\u2193";d.onclick=function(){dlFile(k)};c.appendChild(d)}
   else{e=document.createElement("span");e.className="slot off "+cls;e.title="Not uploaded yet";e.textContent=label;c.appendChild(e)}}
  paint(AV[k]===true);if(!(k in AV))chk(k,function(ok){if(ok)paint(true)});
  return c}
-function dlFile(path){
- 
- var a=document.createElement("a");a.href=path;a.download=path.split("/").slice(-2).join("-");document.body.appendChild(a);a.click();a.remove();toast("Download started.")}
 function render(){
  var q=$("q").value.trim().toLowerCase(),bx=$("branches"),sx=$("sems"),list=$("list"),yx=$("years"),yr=Math.ceil(sem/2);
  bx.innerHTML="";Object.keys(BR).forEach(function(b){chip(bx,BR[b],b===br,function(){br=b;render()})});
@@ -386,9 +403,9 @@ function render(){
   c.innerHTML="<h3></h3><small></small><div class=\"slots\"></div>";
   c.querySelector("h3").textContent=it.n;c.querySelector("small").textContent=BR[br]+" \u00b7 Semester "+it.s;
   var g=c.querySelector(".slots");if(admin)g.classList.add("adm");
-  g.appendChild(cell(key(br,it.s,it.i,"syl"),"Syllabus","syl"));g.appendChild(cell(key(br,it.s,it.i,"qtm"),"Quantum","qtm"));
-  for(var u=1;u<=5;u++)g.appendChild(cell(key(br,it.s,it.i,"u"+u),"Unit "+u,""));
-  g.appendChild(cell(key(br,it.s,it.i,"pyq"),"PYQ","pyq"));
+  g.appendChild(cell(key(br,it.s,it.i,"syl"),"Syllabus","syl",it.n+" - Syllabus"));g.appendChild(cell(key(br,it.s,it.i,"qtm"),"Quantum","qtm",it.n+" - Quantum"));
+  for(var u=1;u<=5;u++)g.appendChild(cell(key(br,it.s,it.i,"u"+u),"Unit "+u,"",it.n+" - Unit "+u));
+  (function(b,sm,ix,nm){var pb=document.createElement("button");pb.type="button";pb.className="slot pyqb";pb.textContent="PYQ 2021-22 to 2025-26";pb.onclick=function(){openPyq(b,sm,ix,nm)};g.appendChild(pb)})(br,it.s,it.i,it.n);
   list.appendChild(c)})}
 $("q").addEventListener("input",render);
 /* admin upload (owner only) */
@@ -524,7 +541,8 @@ function showWelcome(){var ss=null;try{ss=sessionStorage}catch(e){}
 showWelcome();
 /* admin mode (GitHub token, only admin sees it) */
 var OWNER="rakeshkushwaha13",REPO="aktu-papers-hub",ADM=false,aSel=null,aInit=false;
-var SLOTS=[["syl","Syllabus"],["qtm","Quantum"],["u1","Unit 1"],["u2","Unit 2"],["u3","Unit 3"],["u4","Unit 4"],["u5","Unit 5"],["pyq","PYQ"]];
+var SLOTS=[["syl","Syllabus"],["qtm","Quantum"],["u1","Unit 1"],["u2","Unit 2"],["u3","Unit 3"],["u4","Unit 4"],["u5","Unit 5"],["pyq","PYQ (all years)"]];
+["2021-22","2022-23","2023-24","2024-25","2025-26"].forEach(function(y){["o","e"].forEach(function(t){SLOTS.push(["y"+y.slice(2,4)+y.slice(5,7)+t,"PYQ "+y+(t==="o"?" Odd":" Even")])})});
 function tk(){try{return sessionStorage.getItem("aph_tok")||localStorage.getItem("aph_tok")}catch(e){return mem.tok||null}}
 function lock(){try{sessionStorage.removeItem("aph_tok");localStorage.removeItem("aph_tok")}catch(e){}delete mem.tok;ADM=false;$("adminSec").hidden=true}
 function gh(m,p,b){var h={"Authorization":"Bearer "+tk(),"Accept":"application/vnd.github+json"};if(b)h["Content-Type"]="application/json";
@@ -542,7 +560,7 @@ function refreshList(hl){var c=cur(),box=$("aList");box.textContent="Loading..."
   var by={};files.forEach(function(f){by[f.name]=f});box.innerHTML="";
   SLOTS.forEach(function(s){var fn=fname(s[0])+".pdf",f=by[fn],r=document.createElement("div");r.className="arow"+(hl===s[0]?" new":"");
    var b=document.createElement("b"),sm=document.createElement("small");b.textContent=s[1];sm.textContent=f?fmt(f.size)+" uploaded":"Not uploaded";if(f)sm.className="have";r.appendChild(b);r.appendChild(sm);
-   if(f){var a=document.createElement("a");a.href=f.download_url;a.target="_blank";a.rel="noopener";a.textContent="View";r.appendChild(a);
+   if(f){var a=document.createElement("a");a.href=c.dir+"/"+fn;a.onclick=function(ev){ev.preventDefault();openPdf(c.dir+"/"+fn,s[1])};a.textContent="View";r.appendChild(a);
     var d=document.createElement("button");d.type="button";d.className="del";d.textContent="Delete";d.onclick=function(){
      if(!d.dataset.c){d.dataset.c="1";d.textContent="Sure?";setTimeout(function(){d.dataset.c="";d.textContent="Delete"},3000);return}
      d.disabled=true;var p=c.dir+"/"+fn;gh("DELETE","/contents/"+p,{message:"Delete "+p,sha:f.sha}).then(function(){clearCache(p);toast("Deleted "+s[1]+".");refreshList()}).catch(function(e){toast(errMsg(e));d.disabled=false})};r.appendChild(d)}
@@ -600,6 +618,44 @@ var BIGP={"Rakesh Kushwaha":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 document.querySelectorAll(".av[data-name]").forEach(function(a){a.onclick=function(){var n=a.dataset.name;$("phImg").src=BIGP[n]||a.querySelector("img").src;$("phImg").alt=n;$("phName").textContent=n;$("phDlg").showModal()}});
 $("phX").onclick=function(){$("phDlg").close()};
 $("phDlg").addEventListener("click",function(){this.close()});
+/* PDF reader, download and year-wise PYQ */
+var PV={blob:null,z:1,doc:null,io:null,path:""};
+var YRS=["2021-22","2022-23","2023-24","2024-25","2025-26"];
+function rawUrl(p){return "https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/HEAD/"+p}
+function fetchPdf(p){return fetch(p).then(function(r){if(!r.ok)throw 0;return r.blob()}).catch(function(){return fetch(rawUrl(p)).then(function(r){if(!r.ok)throw 0;return r.blob()})}).then(function(b){return new Blob([b],{type:"application/pdf"})})}
+function dlName(p){return p.split("/").slice(-2).join("-")}
+function saveBlob(b,name){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+function dlFile(path){toast("Preparing download...");fetchPdf(path).then(function(b){saveBlob(b,dlName(path));toast("Download started.")}).catch(function(){var a=document.createElement("a");a.href=path;a.download=dlName(path);document.body.appendChild(a);a.click();a.remove();toast("If the download does not start, the file may still be publishing. Try again in 1 to 2 minutes.")})}
+function loadPdfJs(){return new Promise(function(res,rej){if(window.pdfjsLib){res();return}
+ var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+ s.onload=function(){var n=0,t=setInterval(function(){if(window.pdfjsLib){clearInterval(t);pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";res()}else if(++n>50){clearInterval(t);rej()}},100)};
+ s.onerror=rej;document.head.appendChild(s)})}
+function pvClose(){var d=$("pdfDlg");if(d.open)d.close()}
+function nativeOpen(b){pvClose();var u=URL.createObjectURL(b),w=window.open(u,"_blank");if(!w)saveBlob(b,dlName(PV.path));setTimeout(function(){URL.revokeObjectURL(u)},60000)}
+function openPdf(path,title){var dlg=$("pdfDlg"),body=$("pvBody");PV.path=path;PV.z=1;PV.blob=null;PV.doc=null;
+ $("pvT").textContent=title;$("pvPg").textContent="";body.innerHTML='<p class="pvmsg">Loading PDF...</p>';if(!dlg.open)dlg.showModal();
+ fetchPdf(path).then(function(b){PV.blob=b;return loadPdfJs().then(function(){return b.arrayBuffer()}).then(function(ab){return pdfjsLib.getDocument({data:ab}).promise}).then(function(doc){PV.doc=doc;drawPdf()}).catch(function(){nativeOpen(b)})})
+ .catch(function(){body.innerHTML='<p class="pvmsg">This PDF could not be loaded. It may still be publishing. Try again in 1 to 2 minutes.</p>'})}
+function drawPdf(){var body=$("pvBody");body.innerHTML="";if(PV.io)PV.io.disconnect();var doc=PV.doc,n=doc.numPages;$("pvPg").textContent=n+(n===1?" page":" pages");
+ doc.getPage(1).then(function(p1){var w=Math.min(body.clientWidth-24,900)*PV.z,v1=p1.getViewport({scale:1}),h=v1.height*w/v1.width;
+  PV.io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!e.target.dataset.d){e.target.dataset.d="1";renderPage(e.target,+e.target.dataset.n,w)}})},{root:body,rootMargin:"600px"});
+  for(var i=1;i<=n;i++){var f=document.createElement("div");f.dataset.n=i;f.style.width=w+"px";f.style.height=h+"px";f.style.background="#fff";f.style.flex="none";body.appendChild(f);PV.io.observe(f)}})}
+function renderPage(f,n,w){PV.doc.getPage(n).then(function(pg){var r=Math.min(window.devicePixelRatio||1,2),v=pg.getViewport({scale:1}),vp=pg.getViewport({scale:w/v.width*r}),cv=document.createElement("canvas");
+ cv.width=vp.width;cv.height=vp.height;cv.style.width=w+"px";cv.style.height=(vp.height/r)+"px";
+ return pg.render({canvasContext:cv.getContext("2d"),canvas:cv,viewport:vp}).promise.then(function(){f.style.height="auto";f.innerHTML="";f.appendChild(cv)})}).catch(function(){})}
+$("pvX").onclick=pvClose;
+$("pvD").onclick=function(){if(PV.blob){saveBlob(PV.blob,dlName(PV.path));toast("Download started.")}else dlFile(PV.path)};
+$("pvP").onclick=function(){if(PV.doc&&PV.z<3){PV.z+=.25;drawPdf()}};$("pvM").onclick=function(){if(PV.doc&&PV.z>.5){PV.z-=.25;drawPdf()}};
+$("pdfDlg").addEventListener("close",function(){PV.doc=null;if(PV.io)PV.io.disconnect();$("pvBody").innerHTML=""});
+function ycode(y,t){return "y"+y.slice(2,4)+y.slice(5,7)+t}
+function openPyq(b,sm,ix,name){$("pyT").textContent="PYQ: "+name;$("pyS").textContent=BR[b]+", Semester "+sm+". Odd and Even semester papers, 2021-22 to 2025-26.";
+ var box=$("pyBox");box.innerHTML="";var all=document.createElement("div");all.className="pyall";all.appendChild(cell(key(b,sm,ix,"pyq"),"All years combined","pyq",name+" - PYQ (all years)"));box.appendChild(all);
+ var g=document.createElement("div");g.className="pyg";
+ ["","Odd sem","Even sem"].forEach(function(t){var h=document.createElement("div");h.className="h";h.textContent=t;g.appendChild(h)});
+ YRS.forEach(function(y){var l=document.createElement("div");l.className="yl";l.textContent=y;g.appendChild(l);
+  ["o","e"].forEach(function(t){g.appendChild(cell(key(b,sm,ix,ycode(y,t)),t==="o"?"Odd":"Even","pyq",name+" - PYQ "+y+(t==="o"?" Odd":" Even")))})});
+ box.appendChild(g);$("pyDlg").showModal()}
+$("pyX").onclick=function(){$("pyDlg").close()};
 $("heroLogo").src=$("logo").src;
 session=ld("aph_session");paintAuth();render();initAdmin();if(session&&unseen())setTimeout(function(){toast(unseen()+" new AKTU notification(s). Tap the bell.")},800);
 </script>
