@@ -283,7 +283,7 @@ dialog input{font:inherit;padding:10px 12px;border:1.5px solid var(--line);borde
 <div class="feat rv in">
 <a class="fc" href="#pick"><i>1</i><h3>Unit-wise Notes</h3><p>Separate Notes PDFs for Unit 1 to Unit 5 of every subject.</p><b>Open →</b></a>
 <a class="fc" href="#pick"><i>2</i><h3>Paper PYQ</h3><p>Previous year question papers in one tap.</p><b>Open →</b></a>
-<a class="fc" href="#pick"><i>3</i><h3>Branch, year and semester</h3><p>CSE, IT, AI &amp; ML, ECE, EE, ME and Civil, year 1 to 4, five subjects per semester.</p><b>Open →</b></a>
+<a class="fc" href="#pick"><i>3</i><h3>Branch, year and semester</h3><p>CSE, IT, AI &amp; ML, Data Science, ECE, EE, ME and Civil, year 1 to 4, five subjects per semester.</p><b>Open →</b></a>
 <a class="fc" href="https://aktu.ac.in" target="_blank" rel="noopener"><i>4</i><h3>AKTU circulars</h3><p>A quick link to the official AKTU website for circulars.</p><b>Visit AKTU →</b></a>
 <a class="fc" href="#top" data-s="1"><i>5</i><h3>Fast subject search</h3><p>Type a subject name and find it across semesters.</p><b>Search now →</b></a>
 <a class="fc" href="#top"><i>6</i><h3>Mobile friendly</h3><p>Works smoothly on phones, tablets and laptops.</p><b>Back to top →</b></a>
@@ -349,8 +349,8 @@ dialog input{font:inherit;padding:10px 12px;border:1.5px solid var(--line);borde
 <div id="toast" role="status"></div>
 <script type="application/json" id="state">{"files":{"aiml-3-1-pyq":{"id":"3f6f3b947d5e76ba106e9e103142f60e","name":"25.pdf"},"cse-3-1-pyq":{"id":"dd5a96bf5ea83d2d7026b1b9bd60a71d","name":"25.pdf"}},"notes":[]}</script>
 <script>
-var BR={cse:"CSE",it:"IT",aiml:"AI & ML",ece:"ECE",ee:"EE",me:"ME",ce:"Civil"};
-var FULL={cse:"Computer Science & Engineering",it:"Information Technology (same subjects as CSE here)",aiml:"CSE (Artificial Intelligence & Machine Learning)",ece:"Electronics & Communication Engineering",ee:"Electrical Engineering",me:"Mechanical Engineering",ce:"Civil Engineering"};
+var BR={cse:"CSE",it:"IT",aiml:"AI & ML",dsci:"Data Science",ece:"ECE",ee:"EE",me:"ME",ce:"Civil"};
+var FULL={cse:"Computer Science & Engineering",it:"Information Technology (same subjects as CSE here)",aiml:"CSE (Artificial Intelligence & Machine Learning)",dsci:"CSE (Data Science)",ece:"Electronics & Communication Engineering",ee:"Electrical Engineering",me:"Mechanical Engineering",ce:"Civil Engineering"};
 var COM={1:"Engineering Physics|Mathematics-I|Programming for Problem Solving|Basic Electrical Engineering|Professional Communication",2:"Engineering Chemistry|Mathematics-II|Electronics Engineering|Engineering Graphics|Environment and Ecology"};
 var SUB={
 cse:{3:"Data Structures|Discrete Mathematics|Computer Organization and Architecture|Python Programming|Technical Communication",4:"Operating Systems|Theory of Automata|Object Oriented Programming with Java|Mathematics-IV|Universal Human Values",5:"Database Management Systems|Design and Analysis of Algorithms|Compiler Design|Web Technology|Software Engineering",6:"Computer Networks|Machine Learning|Artificial Intelligence|Cloud Computing|Information Security",7:"Distributed Systems|Data Analytics|Cryptography and Network Security|Departmental Elective|Project Phase I",8:"Open Elective I|Open Elective II|Departmental Elective II|Seminar|Project Phase II"},
@@ -359,6 +359,7 @@ ee:{3:"Electrical Machines-I|Network Analysis|Electromagnetic Fields|Analog Elec
 me:{3:"Thermodynamics|Fluid Mechanics|Strength of Materials|Material Science|Manufacturing Processes",4:"Applied Thermodynamics|Kinematics of Machines|Fluid Machinery|Manufacturing Technology|Universal Human Values",5:"Heat and Mass Transfer|Dynamics of Machines|Machine Design-I|Metrology and Measurement|IC Engines",6:"Machine Design-II|Refrigeration and Air Conditioning|Operations Research|CAD/CAM|Industrial Engineering",7:"Automobile Engineering|Mechatronics|Departmental Elective|Open Elective|Project Phase I",8:"Departmental Elective II|Open Elective II|Industrial Management|Seminar|Project Phase II"},
 ce:{3:"Surveying|Fluid Mechanics|Building Materials and Construction|Strength of Materials|Engineering Geology",4:"Structural Analysis-I|Hydraulics and Hydraulic Machines|Concrete Technology|Geotechnical Engineering-I|Universal Human Values",5:"Design of RCC Structures|Structural Analysis-II|Transportation Engineering-I|Environmental Engineering-I|Geotechnical Engineering-II",6:"Design of Steel Structures|Water Resources Engineering|Transportation Engineering-II|Environmental Engineering-II|Estimation and Costing",7:"Foundation Engineering|Construction Management|Departmental Elective|Open Elective|Project Phase I",8:"Departmental Elective II|Open Elective II|Quantity Surveying|Seminar|Project Phase II"}};
 SUB.it=SUB.cse;
+SUB.dsci={3:"Data Structures|Discrete Mathematics|Computer Organization and Architecture|Python Programming|Technical Communication",4:"Operating Systems|Theory of Automata|Object Oriented Programming|Introduction to Data Science|Universal Human Values",5:"Database Management Systems|Design and Analysis of Algorithms|Machine Learning|Data Warehousing and Data Mining|Software Engineering",6:"Computer Networks|Big Data Analytics|Deep Learning|Data Visualization|Cloud Computing",7:"Natural Language Processing|Time Series Analysis|Cryptography and Network Security|Departmental Elective|Project Phase I",8:"Open Elective I|Open Elective II|Departmental Elective II|Seminar|Project Phase II"};
 SUB.aiml={3:"Data Structures|Discrete Mathematics|Computer Organization and Architecture|Python Programming|Technical Communication",4:"Operating Systems|Theory of Automata|Object Oriented Programming|Introduction to Machine Learning|Universal Human Values",5:"Database Management Systems|Design and Analysis of Algorithms|Artificial Intelligence|Deep Learning|Software Engineering",6:"Computer Networks|Natural Language Processing|Computer Vision|Data Mining|Cloud Computing",7:"Reinforcement Learning|Big Data Analytics|Cryptography and Network Security|Departmental Elective|Project Phase I",8:"Open Elective I|Open Elective II|Departmental Elective II|Seminar|Project Phase II"};
 var S={files:{}};try{S=JSON.parse(document.getElementById("state").textContent)}catch(e){}
 S.files=S.files||{};S.notes=S.notes||[];
@@ -496,7 +497,7 @@ function delFile(k,f,btn){
  AS.delete(f.id).then(function(){delete S.files[k];return AP.publish(build())}).catch(function(e){toast("Delete failed: "+(e&&e.message||"try again"))})}
 /* subject shortcuts */
 var IDX=[];(function(){[1,2].forEach(function(s){names("cse",s).forEach(function(n,i){IDX.push({n:n,b:"cse",s:s,i:i,l:"All branches"})})});
- ["cse","aiml","ece","ee","me","ce"].forEach(function(b){for(var s=3;s<=8;s++)names(b,s).forEach(function(n,i){IDX.push({n:n,b:b,s:s,i:i,l:b==="cse"?"CSE / IT":BR[b]})})})})();
+ ["cse","aiml","dsci","ece","ee","me","ce"].forEach(function(b){for(var s=3;s<=8;s++)names(b,s).forEach(function(n,i){IDX.push({n:n,b:b,s:s,i:i,l:b==="cse"?"CSE / IT":BR[b]})})})})();
 /* smart search: ignores capitals, extra spaces, symbols; understands short forms like dbms, coa, os, maths */
 var SSTOP={and:1,of:1,for:1,with:1,the:1,to:1,in:1},SCACHE={};
 function snorm(t){return String(t).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim()}
