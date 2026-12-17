@@ -301,6 +301,45 @@ html{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}
 @media(max-width:520px){.freebox{padding:16px}.fstamp{width:84px;height:84px;font-size:28px}.fhead{gap:14px}}
 .bov .disc{margin:2px 0 0;font-weight:700;font-size:14px;color:#c2410c}
 @media (prefers-color-scheme:dark){.bov .disc{color:#fdba74}}
+.sf{background:linear-gradient(180deg,#0b2545 0%,#081a33 100%);color:#c9d8ec;padding:0;text-align:left;font-size:15px;border-top:4px solid #d9a521;position:relative}
+.sf *{box-sizing:border-box}
+.sf .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.sf .sfg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:34px;padding:46px 20px 30px}
+.sf-h{font:700 16px Sora,system-ui,sans-serif;color:#fff;margin:0 0 16px;padding-bottom:10px;position:relative;line-height:1.2}
+.sf-h::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:3px;border-radius:3px;background:linear-gradient(90deg,#d9a521,#13a89e)}
+.sf p{margin:0;line-height:1.7}
+.sf .sf-col a.sf-brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 19px Sora,system-ui,sans-serif;margin-bottom:18px;transform:none}
+.sf .sf-col a.sf-brand::after{display:none}
+.sf .sf-col a.sf-brand:hover{color:#ffd54f;transform:none}
+.sf-brand img{border-radius:50%;box-shadow:0 0 0 2px #d9a521;background:#fff;flex:none;display:block}
+.sf-brand span{line-height:1.2}
+.sf ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sf-col a{color:#c9d8ec;text-decoration:none;display:inline-block;position:relative;transition:color .2s,transform .2s}
+.sf-col a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:#d9a521;transition:width .25s}
+.sf-col a:hover,.sf-col a:focus-visible{color:#ffd54f;transform:translateX(4px)}
+.sf-col a:hover::after,.sf-col a:focus-visible::after{width:100%}
+.sf a:focus-visible,.sf button:focus-visible{outline:3px solid #d9a521;outline-offset:3px;border-radius:4px}
+.sf-disc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-left:4px solid #d9a521;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7}
+.sf-bot{border-top:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22)}
+.sf .sf-botin{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:16px 20px;font-size:14px}
+.sf b{color:#d9a521}
+.sf-act .link{background:none;border:0;padding:0;cursor:pointer;font:600 14px Mukta,system-ui,sans-serif;color:#ffd54f;text-decoration:underline;text-underline-offset:3px}
+.sf-act .link:hover{color:#fff}
+@media(max-width:1000px){.sf .sfg{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.sf .sfg{grid-template-columns:1fr;gap:28px;padding:34px 20px 22px}.sf .sf-botin{flex-direction:column;align-items:flex-start}}
+#pgDlg{width:min(780px,96vw);max-height:92dvh;padding:0;overflow:hidden;border-radius:18px}
+#pgDlg[open]{display:flex;flex-direction:column}
+.pgb{padding:20px 22px 26px;overflow:auto;line-height:1.7;font-size:16px}
+.pgb h2{font-size:19px;margin:22px 0 6px}.pgb h2:first-child{margin-top:0}
+.pgb ul{padding-left:22px}.pgb li{margin:4px 0}.pgb a{color:var(--teal);font-weight:600}
+.pgb .note{background:rgba(217,165,33,.14);border-left:4px solid var(--gold);border-radius:10px;padding:12px 16px;margin:14px 0;color:var(--text);font-size:15px}
+.chips button{transition:transform .15s,background .2s,color .2s,box-shadow .2s}
+.chips button:active{transform:scale(.94)}
+.chips button[aria-pressed=true]{background:linear-gradient(135deg,#0b2545,#0f5a6b);color:#fff;border-color:var(--gold);box-shadow:0 0 0 2px rgba(217,165,33,.55),0 6px 16px rgba(11,37,69,.25)}
+.chips button[aria-pressed=true]::before{content:"\2713\00a0";color:var(--gold);font-weight:800}
+.cgrid button[aria-pressed=true]::before{content:none}
+.chips button.pop{animation:popc .5s ease-out}
+@keyframes popc{0%{transform:scale(.86);box-shadow:0 0 0 0 rgba(217,165,33,.85)}55%{transform:scale(1.1);box-shadow:0 0 0 12px rgba(217,165,33,0)}100%{transform:scale(1)}}
 .bnav{display:none}
 @media(max-width:640px){
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
@@ -363,6 +402,7 @@ dialog input{font:inherit;padding:10px 12px;border:1.5px solid var(--line);borde
 <div class="panel rv in" id="pBr"><h2 id="hBr">2. Choose branch</h2><div class="chips" id="branches"></div><p class="note" id="brNote">Computer Science &amp; Engineering</p></div>
 <div class="panel rv in" id="pYr"><h2 id="hYr">3. Choose year</h2><div class="chips yrs" id="years"></div></div>
 <div class="panel rv in" id="pSm"><h2 id="hSm">4. Choose semester</h2><div class="chips sems" id="sems"></div><p class="note" id="semNote"></p></div>
+<div class="panel rv in" id="pSy" hidden><h2 id="hSy">Choose syllabus</h2><div class="chips" id="syl"></div><p class="note" id="syNote"></p></div>
 <div id="adminBox"></div>
 <h2 id="listTitle" style="font-size:22px;margin:6px 0 14px">CSE · Year 2 · Semester 3</h2>
 <div class="grid" id="list" aria-live="polite"></div>
@@ -390,6 +430,7 @@ dialog input{font:inherit;padding:10px 12px;border:1.5px solid var(--line);borde
 <div class="agrid">
 <div class="astep"><span class="n">1</span><label>Branch<select id="aBr"></select></label></div>
 <div class="astep"><span class="n">2</span><label>Semester<select id="aSem"></select></label></div>
+<div class="astep" id="aSyW" hidden><span class="n">S</span><label>Syllabus (year 1)<select id="aSyl"><option value="new">New syllabus</option><option value="old">Old syllabus</option></select></label></div>
 <div class="astep"><span class="n">3</span><label>Subject<select id="aSub"></select></label></div>
 <div class="astep"><span class="n">4</span><label>Type<select id="aType"></select></label></div>
 </div>
@@ -399,7 +440,15 @@ dialog input{font:inherit;padding:10px 12px;border:1.5px solid var(--line);borde
 <div class="abar" id="aBar" hidden><i></i></div>
 <h3>PDFs in this subject</h3><div class="alist" id="aList"></div>
 </div></div></section>
-<footer><div class="wrap">Developed by <b>Rakesh Kushwaha</b> &amp; <b>Anurag Maurya</b> · AKTU Papers Hub · <button class="link" id="privBtn" type="button" style="color:var(--gold)">Privacy and your data</button> &middot; <button class="link" id="adLink" type="button" style="color:var(--gold)">Admin</button></div></footer>
+<footer class="sf" id="siteFooter" aria-label="Site footer">
+<div class="wrap sfg">
+<section class="sf-col" aria-labelledby="fAbout"><a class="sf-brand" href="#top" aria-label="AKTU Papers Hub home"><img id="fLogo" alt="" width="44" height="44"><span>AKTU Papers Hub</span></a><h2 class="sf-h" id="fAbout">About Us</h2><p>AKTU Papers Hub is an educational platform providing free academic resources for students, including Notes, Previous Year Question Papers (PYQs), Quantum, Important Questions and Syllabus.</p></section>
+<div class="sf-col" role="navigation" aria-labelledby="fQuick"><h2 class="sf-h" id="fQuick">Quick Links</h2><ul><li><a href="#top">Home</a></li><li><a href="#pCo">All Courses</a></li><li><a href="#pick" data-hint="Choose your course, then open any subject and tap a Unit Notes button.">Notes</a></li><li><a href="#pick" data-hint="Choose your course, open a subject and tap the PYQ button.">Previous Year Papers</a></li><li><a href="#pick" data-hint="Choose your course, open a subject and tap the Quantum button.">Quantum</a></li><li><a href="#pick" data-hint="Choose your course, open a subject and tap the Syllabus button.">Syllabus</a></li><li><a href="#calculator" data-calc="1">SGPA &amp; CGPA Calculator</a></li></ul></div>
+<div class="sf-col" role="navigation" aria-labelledby="fImp"><h2 class="sf-h" id="fImp">Important Pages</h2><ul><li><a href="about.html" data-page="about">About Us</a></li><li><a href="privacy-policy.html" data-page="privacy">Privacy Policy</a></li><li><a href="disclaimer.html" data-page="disclaimer">Disclaimer</a></li><li><a href="terms-and-conditions.html" data-page="terms">Terms &amp; Conditions</a></li></ul></div>
+<section class="sf-col" aria-labelledby="fDisc"><h2 class="sf-h" id="fDisc">Official Disclaimer</h2><p class="sf-disc">AKTU Papers Hub is an independent educational website. It is not the official website of Dr. A.P.J. Abdul Kalam Technical University (AKTU), nor is it affiliated with or endorsed by the university.</p></section>
+</div>
+<div class="sf-bot"><div class="wrap sf-botin"><p class="sf-copy">&copy; 2026 AKTU Papers Hub. All Rights Reserved.</p><p class="sf-dev">Developed by <b>Rakesh Kushwaha</b> &amp; <b>Anurag Maurya</b></p><p class="sf-act"><button class="link" id="privBtn" type="button">Privacy and your data</button> &middot; <button class="link" id="adLink" type="button">Admin</button></p></div></div>
+</footer>
 
 <dialog id="authDlg" aria-labelledby="authTitle">
 <form id="authForm" method="dialog" novalidate="">
@@ -453,6 +502,7 @@ dialog input{font:inherit;padding:10px 12px;border:1.5px solid var(--line);borde
 <details><summary style="cursor:pointer;font-weight:600">Grading scale (you can edit it)</summary><div id="gsBox"></div><p class="cnote">Default is a common 10-point scale. Universities differ, so change it if your circular is different.</p></details>
 <p class="cnote">This calculator gives an estimate to help you plan. Your official result and percentage rule are decided by your university, so always check the official marksheet and circular.</p>
 </div></dialog>
+<dialog id="pgDlg" aria-labelledby="pgT"><div class="cbar"><b id="pgT"></b><button id="pgX" type="button">Close</button></div><div class="pgb" id="pgB"></div></dialog>
 <div id="toast" role="status"></div>
 <script type="application/json" id="state">{"files":{"aiml-3-1-pyq":{"id":"3f6f3b947d5e76ba106e9e103142f60e","name":"25.pdf"},"cse-3-1-pyq":{"id":"dd5a96bf5ea83d2d7026b1b9bd60a71d","name":"25.pdf"}},"notes":[]}</script>
 <script>
@@ -491,14 +541,23 @@ S.files=S.files||{};S.notes=S.notes||[];
 var course="btech",br="cse",sem=3,admin=false,AS=null,AP=null,session=null,amode="in",mem={};
 var $=function(i){return document.getElementById(i)};
 function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},3600)}
-function names(b,s){return ((BC[b]||"btech")==="btech"&&s<3?COM[s]:SUB[b][s]).split("|")}
+var OLDS={1:"Engineering Physics|Engineering Chemistry|Engineering Mathematics-I|Basic Electrical Engineering|Emerging Domain in Electronics Engineering|Programming for Problem Solving|Fundamentals of Mechanical Engineering & Mechatronics|AI for Engineering|Emerging Technology for Engineering|Soft Skill I",2:"Engineering Physics|Engineering Chemistry|Engineering Mathematics-II|Basic Electrical Engineering|Emerging Domain in Electronics Engineering|Programming for Problem Solving|Fundamentals of Mechanical Engineering & Mechatronics|AI for Engineering|Emerging Technology for Engineering|Soft Skill II"};
+var NEWPH={1:"Basics of Python Programming for Pharmaceutical Sciences|General Pharmacy|Healthcare Psychology and Communication Skills|Human Anatomy, Physiology and Pathophysiology I|Introduction to Pharmacognosy|Pharmaceutical Inorganic and Analytical Chemistry",2:"Applied Biostatistics and Data Analytics for Pharmaceutical Sciences|Biochemistry|Human Anatomy, Physiology and Pathophysiology II|Pharmaceutical Organic Chemistry|Pharmacognosy and Phytochemistry|Physical Pharmaceutics|Fundamentals of Computer Operations"};
+var SYL="new";
+function names(b,s,v){v=v||"new";var c=BC[b]||"btech";
+ if(c==="btech"&&s<3)return (v==="old"?OLDS[s]:COM[s]).split("|");
+ if(c==="bpharma"&&s<3&&v==="new")return NEWPH[s].split("|");
+ return SUB[b][s].split("|")}
+function synOn(){return (course==="btech"||course==="bpharma")&&Math.ceil(sem/2)===1}
 function fname(slot){return slot==="pyq"?"pyq":slot==="syl"?"syllabus":slot==="qtm"?"quantum":slot==="imp"?"most-imp-topics":slot[0]==="y"?"pyq-20"+slot.slice(1,3)+"-"+slot.slice(3,5)+(slot[5]==="o"?"-odd":"-even"):"unit"+slot.slice(1)}
-function key(b,s,i,slot){var c=BC[b]||"btech",f="/"+slug(names(b,s)[i])+"/"+fname(slot)+".pdf";
- if(c==="btech")return "pdfs/"+(s<3?"common":b)+"/sem"+s+f;
+function key(b,s,i,slot,v){v=v||"new";var c=BC[b]||"btech",f="/"+slug(names(b,s,v)[i])+"/"+fname(slot)+".pdf";
+ if(c==="btech")return "pdfs/"+(s<3?(v==="old"?"common-old":"common"):b)+"/sem"+s+f;
  if(c==="mtech")return "pdfs/mtech/"+b.replace("mt_","")+"/sem"+s+f;
  if(c==="mpharma")return "pdfs/mpharma/"+b.replace("mp_","")+"/sem"+s+f;
+ if(c==="bpharma")return "pdfs/"+(s<3&&v==="new"?"bpharma-new":"bpharma")+"/sem"+s+f;
  return "pdfs/"+c+"/sem"+s+f}
-function chip(box,label,on,fn){var b=document.createElement("button");b.textContent=label;b.setAttribute("aria-pressed",String(on));b.onclick=fn;box.appendChild(b)}
+var CLK=false;
+function chip(box,label,on,fn){var b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(on));if(on&&CLK)b.classList.add("pop");b.onclick=function(ev){CLK=true;fn.call(this,ev);setTimeout(function(){CLK=false},60)};box.appendChild(b)}
 function slug(t){return t.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 var AV={},TP=null;
 function tree(){if(TP)return TP;
@@ -531,18 +590,22 @@ function cell(k,label,cls,title){
  paint(AV[k]===true);if(!(k in AV))chk(k,function(ok){if(ok)paint(true)});
  return c}
 function render(){
- var q=$("q").value.trim().toLowerCase(),C=COURSES[course],yr=Math.ceil(sem/C.per),M=C.years*C.per,list=$("list"),no=1;
- var cx=$("courses");cx.innerHTML="";["btech","bpharma","bca","bba","mtech","mpharma","mca","mba"].forEach(function(k){chip(cx,COURSES[k].label,k===course,function(){course=k;br=COURSES[k].branches[0];sem=1;$("q").value="";hideSug();render()})});
+ var q=$("q").value.trim().toLowerCase(),C=COURSES[course],yr=Math.ceil(sem/C.per),M=C.years*C.per,list=$("list"),no=1,V=synOn()?SYL:"new";
+ var cx=$("courses");cx.innerHTML="";["btech","bpharma","bca","bba","mtech","mpharma","mca","mba"].forEach(function(k){chip(cx,COURSES[k].label,k===course,function(){course=k;br=COURSES[k].branches[0];sem=1;SYL="new";$("q").value="";hideSug();render()})});
  $("coNote").textContent=C.label+": "+C.note+(C.branches.length<2?". "+FULL[br]:"");
  var bx=$("branches");bx.innerHTML="";C.branches.forEach(function(b){chip(bx,BR[b],b===br,function(){br=b;render()})});
  $("brNote").textContent=FULL[br]||"";$("pBr").hidden=C.branches.length<2;$("pSm").hidden=C.per<2;
  $("hCo").textContent=(no++)+". Choose course";if(C.branches.length>1)$("hBr").textContent=(no++)+". Choose branch";
  $("hYr").textContent=(no++)+". Choose year";if(C.per>1)$("hSm").textContent=(no++)+". Choose semester";
+ $("pSy").hidden=!synOn();var sy=$("syl");sy.innerHTML="";
+ if(synOn()){$("hSy").textContent=(no++)+". Choose syllabus";chip(sy,"Old syllabus",SYL==="old",function(){SYL="old";render()});chip(sy,"New syllabus",SYL==="new",function(){SYL="new";render()});
+  $("syNote").textContent=course==="btech"?(SYL==="old"?"Old syllabus: AKTU 2020-21 scheme.":"New syllabus: AKTU 2022-23 scheme."):(SYL==="old"?"Old syllabus: B.Pharm 2019-20 (PCI 2017).":"New syllabus: B.Pharm PCI 2026-27.")}
  $("semNote").textContent=(course==="btech"&&yr===1&&!q)?"Year 1 (Semesters 1 and 2) is common to all branches.":"";
  var yx=$("years");yx.innerHTML="";for(var y=1;y<=C.years;y++)(function(y){chip(yx,"Year "+y,y===yr&&!q,function(){sem=(y-1)*C.per+1;$("q").value="";render()})})(y);
  var sx=$("sems");sx.innerHTML="";if(C.per>1)for(var i=(yr-1)*C.per+1;i<=yr*C.per;i++)(function(n){chip(sx,"Semester "+n,n===sem&&!q,function(){sem=n;$("q").value="";render()})})(i);
- var items=[];for(var s=1;s<=M;s++){if(q||s===sem)names(br,s).forEach(function(n,i){if(!q||smatch(n,q))items.push({n:n,s:s,i:i})})}
- $("listTitle").textContent=q?"Search results":BR[br]+" \u00b7 Year "+yr+(C.per>1?" \u00b7 Semester "+sem:"");
+ var items=[];for(var s=1;s<=M;s++){if(q||s===sem)names(br,s,V).forEach(function(n,i){if(!q||smatch(n,q))items.push({n:n,s:s,i:i})})}
+ var tp=[];if(C.branches.length>1)tp.push(BR[br].indexOf(C.label)===0?BR[br]:C.label+" "+BR[br]);else tp.push(C.label);tp.push("Year "+yr);if(C.per>1)tp.push("Semester "+sem);if(synOn())tp.push((SYL==="old"?"Old":"New")+" syllabus");
+ $("listTitle").textContent=q?"Search results":tp.join(" \u203a ");
  list.innerHTML="";
  if(!items.length){list.innerHTML='<div class="empty">No subject matches that search.</div>';return}
  items.forEach(function(it,ix){
@@ -550,10 +613,10 @@ function render(){
   c.innerHTML="<h3></h3><small></small><div class=\"slots\"></div>";
   c.querySelector("h3").textContent=it.n;c.querySelector("small").textContent=BR[br]+(C.per>1?" \u00b7 Semester ":" \u00b7 Year ")+it.s;
   var g=c.querySelector(".slots");if(admin)g.classList.add("adm");
-  g.appendChild(cell(key(br,it.s,it.i,"syl"),"Syllabus","syl",it.n+" - Syllabus"));g.appendChild(cell(key(br,it.s,it.i,"qtm"),"Quantum","qtm",it.n+" - Quantum"));
-  for(var u=1;u<=5;u++)g.appendChild(cell(key(br,it.s,it.i,"u"+u),"Unit "+u+"|Notes","",it.n+" - Unit "+u+" Notes"));
-  g.appendChild(cell(key(br,it.s,it.i,"imp"),"Most Imp Topic|for all unit","imp",it.n+" - Most Important Topics (all units)"));
-  (function(b,sm,ix,nm){var pb=document.createElement("button");pb.type="button";pb.className="slot pyqb";pb.textContent="PYQ 2021-22 to 2025-26";pb.onclick=function(){openPyq(b,sm,ix,nm)};g.appendChild(pb)})(br,it.s,it.i,it.n);
+  g.appendChild(cell(key(br,it.s,it.i,"syl",V),"Syllabus","syl",it.n+" - Syllabus"));g.appendChild(cell(key(br,it.s,it.i,"qtm",V),"Quantum","qtm",it.n+" - Quantum"));
+  for(var u=1;u<=5;u++)g.appendChild(cell(key(br,it.s,it.i,"u"+u,V),"Unit "+u+"|Notes","",it.n+" - Unit "+u+" Notes"));
+  g.appendChild(cell(key(br,it.s,it.i,"imp",V),"Most Imp Topic|for all unit","imp",it.n+" - Most Important Topics (all units)"));
+  (function(b,sm,ix,nm,v){var pb=document.createElement("button");pb.type="button";pb.className="slot pyqb";pb.textContent="PYQ 2021-22 to 2025-26";pb.onclick=function(){openPyq(b,sm,ix,nm,v)};g.appendChild(pb)})(br,it.s,it.i,it.n,V);
   list.appendChild(c)})}
 $("q").addEventListener("input",render);
 /* admin upload (owner only) */
@@ -643,6 +706,7 @@ function delFile(k,f,btn){
 var IDX=[];(function(){[1,2].forEach(function(s){names("cse",s).forEach(function(n,i){IDX.push({n:n,b:"cse",s:s,i:i,l:"All branches"})})});
  ["cse","aiml","dsci","ece","ee","me","ce"].forEach(function(b){for(var s=3;s<=8;s++)names(b,s).forEach(function(n,i){IDX.push({n:n,b:b,s:s,i:i,l:b==="cse"?"CSE / IT":BR[b]})})})})();
 (function(){["mt_cse","mt_ece","mt_me","mt_ce","bph","mp_pha","mp_chem","mp_pcol","bca","mca","bba","mba"].forEach(function(b){var C=COURSES[BC[b]],M=C.years*C.per;for(var s=1;s<=M;s++)names(b,s).forEach(function(n,i){IDX.push({n:n,b:b,s:s,i:i,l:BR[b]})})})})();
+(function(){[1,2].forEach(function(s){names("cse",s,"old").forEach(function(n,i){IDX.push({n:n,b:"cse",s:s,i:i,l:"All branches (old syllabus)",v:"old"})});names("bph",s,"old").forEach(function(n,i){IDX.push({n:n,b:"bph",s:s,i:i,l:"B.Pharma (old syllabus)",v:"old"})})})})();
 /* smart search: ignores capitals, extra spaces, symbols; understands short forms like dbms, coa, os, maths */
 var SSTOP={and:1,of:1,for:1,with:1,the:1,to:1,in:1},SCACHE={};
 function snorm(t){return String(t).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim()}
@@ -657,7 +721,7 @@ function smatch(n,q){var t=snorm(q);if(!t)return 1;var I=sinfo(n),sc=0,ok=true;
   if(!best)ok=false;sc+=best});
  return ok?sc:0}
 function hideSug(){$("sug").style.display="none"}
-function jump(e){br=e.b;course=BC[e.b]||"btech";sem=e.s;$("q").value="";hideSug();render();var c=$("list").children[e.i];if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("hl")}}
+function jump(e){br=e.b;course=BC[e.b]||"btech";sem=e.s;SYL=e.v||"new";$("q").value="";hideSug();render();var c=$("list").children[e.i];if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("hl")}}
 function showSug(){var v=$("q").value.trim().toLowerCase(),sg=$("sug");sg.innerHTML="";if(!v){hideSug();return}
  var m=IDX.map(function(e){return{e:e,sc:smatch(e.n,v)}}).filter(function(x){return x.sc>0}).sort(function(a,b){return b.sc-a.sc}).map(function(x){return x.e}).slice(0,8);sg._m=m;if(!m.length){hideSug();return}
  m.forEach(function(e){var b=document.createElement("button");b.type="button";b.innerHTML="<span></span><small></small>";b.firstChild.textContent=e.n;b.lastChild.textContent=e.l+" \u00b7 Semester "+e.s;b.onclick=function(){jump(e)};sg.appendChild(b)});
@@ -711,10 +775,11 @@ function gh(m,p,b){var h={"Authorization":"Bearer "+tk(),"Accept":"application/v
  return fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.message||"HTTP "+r.status);e.status=r.status;throw e}return j})})}
 function errMsg(e){if(e.status===401)return "Token is wrong or expired. Lock admin and unlock again.";if(e.status===403)return "Token needs Contents: Read and write for this repository.";if(e.status===409||e.status===422)return "Conflict. Please try once more.";return "Failed: "+(e.message||"try again")}
 function opt(s,a){s.innerHTML="";a.forEach(function(x){var o=document.createElement("option");o.value=x[0];o.textContent=x[1];s.appendChild(o)})}
-function cur(){var b=$("aBr").value,s=+$("aSem").value,i=+$("aSub").value,k=$("aType").value,p=key(b,s,i,k);return{path:p,dir:p.slice(0,p.lastIndexOf("/")),slot:k}}
+function cur(){var b=$("aBr").value,s=+$("aSem").value,i=+$("aSub").value,k=$("aType").value,p=key(b,s,i,k,$("aSyl").value);return{path:p,dir:p.slice(0,p.lastIndexOf("/")),slot:k}}
 function fmt(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function aSyVis(){var b=$("aBr").value,c=BC[b]||"btech",w=$("aSyW");w.hidden=!((c==="btech"||c==="bpharma")&&+$("aSem").value<3);if(w.hidden)$("aSyl").value="new"}
 function fillSem(){var C=COURSES[BC[$("aBr").value]||"btech"],n=C.years*C.per,a=[];for(var i=1;i<=n;i++)a.push([String(i),(C.per>1?"Semester ":"Year ")+i]);var old=$("aSem").value;opt($("aSem"),a);if(old&&+old<=n)$("aSem").value=old}
-function fillSub(){opt($("aSub"),names($("aBr").value,+$("aSem").value).map(function(n,i){return[String(i),n]}))}
+function fillSub(){opt($("aSub"),names($("aBr").value,+$("aSem").value,$("aSyl").value).map(function(n,i){return[String(i),n]}))}
 function upd(){$("aPath").textContent=cur().path;refreshList()}
 function clearCache(p){delete AV[p];TP=null;try{sessionStorage.removeItem("aph_tree_"+REPO)}catch(e){}}
 function pick(f){aSel=f||null;$("aName").textContent=f?f.name+" ("+fmt(f.size)+")":""}
@@ -743,8 +808,8 @@ function doUpload(){var c=cur();
  rd.readAsDataURL(aSel)}
 function adminOn(u){ADM=true;$("adminSec").hidden=false;$("aUser").textContent=u||"admin";
  if(!aInit){aInit=true;opt($("aBr"),Object.keys(BR).map(function(k){return[k,BR[k]]}));fillSem();opt($("aType"),SLOTS.map(function(s){return[s[0],s[0]==="pyq"?"PYQ (previous year papers)":s[1]]}));
-  $("aBr").value="cse";$("aSem").value="3";fillSub();
-  $("aBr").onchange=function(){fillSem();fillSub();upd()};$("aSem").onchange=function(){fillSub();upd()};$("aSub").onchange=$("aType").onchange=upd;
+  $("aBr").value="cse";$("aSem").value="3";aSyVis();fillSub();
+  $("aBr").onchange=function(){fillSem();aSyVis();fillSub();upd()};$("aSem").onchange=function(){aSyVis();fillSub();upd()};$("aSyl").onchange=function(){fillSub();upd()};$("aSub").onchange=$("aType").onchange=upd;
   $("aIn").onchange=function(){pick(this.files[0])};
   var d=$("aDrop");["dragenter","dragover"].forEach(function(n){d.addEventListener(n,function(e){e.preventDefault();d.classList.add("over")})});
   ["dragleave","drop"].forEach(function(n){d.addEventListener(n,function(e){e.preventDefault();d.classList.remove("over")})});
@@ -811,12 +876,12 @@ $("pvD").onclick=function(){if(PV.blob){saveBlob(PV.blob,dlName(PV.path));toast(
 $("pvP").onclick=function(){if(PV.doc&&PV.z<3){PV.z+=.25;drawPdf()}};$("pvM").onclick=function(){if(PV.doc&&PV.z>.5){PV.z-=.25;drawPdf()}};
 $("pdfDlg").addEventListener("close",function(){PV.doc=null;if(PV.io)PV.io.disconnect();$("pvBody").innerHTML=""});
 function ycode(y,t){return "y"+y.slice(2,4)+y.slice(5,7)+t}
-function openPyq(b,sm,ix,name){$("pyT").textContent="PYQ: "+name;$("pyS").textContent=BR[b]+", Semester "+sm+". Odd and Even semester papers, 2021-22 to 2025-26.";
- var box=$("pyBox");box.innerHTML="";var oddOnly=/^Mathematics-(I|II|IV)$/.test(name),cols=oddOnly?["o"]:["o","e"];var all=document.createElement("div");all.className="pyall";all.appendChild(cell(key(b,sm,ix,"pyq"),"All years combined","pyq",name+" - PYQ (all years)"));box.appendChild(all);
+function openPyq(b,sm,ix,name,v){$("pyT").textContent="PYQ: "+name;$("pyS").textContent=BR[b]+", Semester "+sm+". Odd and Even semester papers, 2021-22 to 2025-26.";
+ var box=$("pyBox");box.innerHTML="";var oddOnly=/^Mathematics-(I|II|IV)$/.test(name),cols=oddOnly?["o"]:["o","e"];var all=document.createElement("div");all.className="pyall";all.appendChild(cell(key(b,sm,ix,"pyq",v),"All years combined","pyq",name+" - PYQ (all years)"));box.appendChild(all);
  var g=document.createElement("div");g.className="pyg";if(oddOnly)g.style.gridTemplateColumns="84px 1fr";
  (oddOnly?["","Odd sem"]:["","Odd sem","Even sem"]).forEach(function(t){var h=document.createElement("div");h.className="h";h.textContent=t;g.appendChild(h)});
  YRS.forEach(function(y){var l=document.createElement("div");l.className="yl";l.textContent=y;g.appendChild(l);
-  cols.forEach(function(t){g.appendChild(cell(key(b,sm,ix,ycode(y,t)),t==="o"?"Odd":"Even","pyq",name+" - PYQ "+y+(t==="o"?" Odd":" Even")))})});
+  cols.forEach(function(t){g.appendChild(cell(key(b,sm,ix,ycode(y,t),v),t==="o"?"Odd":"Even","pyq",name+" - PYQ "+y+(t==="o"?" Odd":" Even")))})});
  box.appendChild(g);$("pyDlg").showModal()}
 $("pyX").onclick=function(){$("pyDlg").close()};
 /* SGPA and CGPA calculator */
@@ -874,6 +939,15 @@ document.querySelectorAll("[data-calc]").forEach(function(a){a.addEventListener(
  $("fGo").onclick=function(){go("pick")};
  $("fStamp").onclick=function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var r=this.getBoundingClientRect(),hr=fb.getBoundingClientRect(),cols=["#d9a521","#13a89e","#ffffff","#ffe27a"];
   for(var i=0;i<26;i++){var sp=document.createElement("span");sp.className="cf";sp.style.left=(r.left-hr.left+r.width/2)+"px";sp.style.top=(r.top-hr.top+r.height/2)+"px";sp.style.background=cols[i%4];var a=Math.random()*6.28,d=60+Math.random()*110;sp.style.setProperty("--dx",Math.cos(a)*d+"px");sp.style.setProperty("--dy",Math.sin(a)*d+"px");fb.appendChild(sp);(function(x){setTimeout(function(){x.remove()},950)})(sp)}}})();
+var PGS={"about": {"t": "About Us", "b": "<h2>Who we are<\/h2>\n<p>AKTU Papers Hub is an educational platform built by students, for students. We bring study resources for Dr. A.P.J. Abdul Kalam Technical University (AKTU) learners together in one simple place, so that finding the right material takes seconds instead of hours.<\/p>\n<h2>What you will find here<\/h2>\n<ul><li>Unit-wise Notes for every subject<\/li><li>Previous Year Question Papers (PYQs), organised by year and by Odd and Even semester<\/li><li>Syllabus, Quantum and Most Important Topics<\/li><li>A free SGPA and CGPA calculator<\/li><li>Resources for B.Tech, M.Tech, B.Pharma, M.Pharma, BCA, MCA, BBA and MBA<\/li><\/ul>\n<h2>Our mission<\/h2>\n<p>To make good academic resources free and easy to reach for every student, on any phone, tablet or laptop.<\/p>\n<h2>The team<\/h2>\n<p>AKTU Papers Hub is developed and managed by <strong>Rakesh Kushwaha<\/strong> and <strong>Anurag Maurya<\/strong>.<\/p>\n<div class=\"note\"><strong>Independent website.<\/strong> AKTU Papers Hub is not the official website of AKTU and is not affiliated with or endorsed by the university. For official circulars, results and notices, please use the official AKTU website.<\/div>"}, "privacy": {"t": "Privacy Policy", "b": "<p>Your privacy matters to us. This policy explains what AKTU Papers Hub does and does not do with your information.<\/p>\n<h2>Information we collect<\/h2>\n<p>We do not run a server of our own, and we do not collect, store or sell your personal information. We do not add analytics or tracking tools of our own.<\/p>\n<h2>Data saved only on your device<\/h2>\n<ul><li><strong>Optional account:<\/strong> if you choose to sign in, your name, email and a salted password hash are saved only in your browser. They are never sent to us.<\/li><li><strong>Calculator:<\/strong> semester SGPA values you enter in the calculator can be saved in your browser so that they are there next time.<\/li><li><strong>Small preferences:<\/strong> for example, whether the welcome message was already shown in this visit.<\/li><li><strong>Admins:<\/strong> website admins may keep an access token in their own browser to manage files.<\/li><\/ul>\n<p>You can delete all of this at any time using <em>Privacy and your data<\/em> in the footer of the home page, or by clearing your browser data.<\/p>\n<h2>Third-party services<\/h2>\n<p>The website is hosted on GitHub Pages, and some files are loaded from other services. These services may receive technical information such as your IP address and browser type when they deliver files to you. They have their own privacy policies.<\/p>\n<ul><li>GitHub Pages and GitHub (hosting, PDF files and file lists)<\/li><li>Google Fonts (fonts)<\/li><li>cdnjs by Cloudflare (the PDF reader library)<\/li><\/ul>\n<h2>Links to other websites<\/h2>\n<p>We link to AKTU websites and other services. We are not responsible for their privacy practices.<\/p>\n<h2>Children<\/h2>\n<p>The website is meant for college students and does not knowingly collect information from children.<\/p>\n<h2>Changes to this policy<\/h2>\n<p>We may update this policy from time to time. The date at the top shows when it was last changed.<\/p>"}, "disclaimer": {"t": "Disclaimer", "b": "<div class=\"note\"><strong>AKTU Papers Hub is an independent educational website.<\/strong> It is not the official website of Dr. A.P.J. Abdul Kalam Technical University (AKTU), nor is it affiliated with or endorsed by the university.<\/div>\n<h2>Educational purpose<\/h2>\n<p>All Notes, Previous Year Question Papers, Quantum, Important Questions, Syllabus and other resources are shared only to help students study. They are not an official publication of AKTU.<\/p>\n<h2>Accuracy of information<\/h2>\n<p>We try to keep the content correct and up to date, but we do not guarantee that it is complete, accurate or current. Syllabus, subject lists, exam patterns and rules can change. Please always check the official AKTU website, circulars and your college for the latest and final information.<\/p>\n<h2>Official information<\/h2>\n<p>Results, circulars, admit cards, fees and notices must be checked only on the official AKTU website. Links on our website are given for your convenience.<\/p>\n<h2>SGPA and CGPA calculator<\/h2>\n<p>The calculator gives an estimate. Your official grades, SGPA, CGPA and percentage are decided by the university and shown on your marksheet.<\/p>\n<h2>External links<\/h2>\n<p>We are not responsible for the content or availability of other websites that we link to.<\/p>\n<h2>Limitation of liability<\/h2>\n<p>You use this website at your own risk. We are not liable for any loss or damage arising from the use of, or reliance on, the information on this website.<\/p>"}, "terms": {"t": "Terms & Conditions", "b": "<p>By using AKTU Papers Hub you agree to these terms. If you do not agree, please do not use the website.<\/p>\n<h2>Use of the website<\/h2>\n<p>The website is free for personal, non-commercial, educational use. You may read and download the resources for your own study.<\/p>\n<h2>What you must not do<\/h2>\n<ul><li>Do not sell, or charge money for, the content of this website<\/li><li>Do not try to damage, overload or break into the website or its files<\/li><li>Do not upload or share unlawful content<\/li><li>Do not present this website as the official website of AKTU<\/li><\/ul>\n<h2>Content and ownership<\/h2>\n<p>The design, text and code of this website belong to AKTU Papers Hub. Study materials may belong to their respective authors, publishers or the university, and remain the property of their owners. Please do not copy, sell or republish them in a way that breaks the rights of their owners.<\/p>\n<h2>No warranty<\/h2>\n<p>The website and its content are provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without any warranty. We do not promise that the website will always be available or error free. Please read our <a href=\"disclaimer.html\" data-page=\"disclaimer\">Disclaimer<\/a>.<\/p>\n<h2>Limitation of liability<\/h2>\n<p>To the fullest extent allowed by law, AKTU Papers Hub and its team are not liable for any loss or damage resulting from the use of the website.<\/p>\n<h2>Changes<\/h2>\n<p>We may change the website or these terms at any time. Continuing to use the website after a change means you accept the updated terms.<\/p>\n<h2>Governing law<\/h2>\n<p>These terms are governed by the laws of India.<\/p>"}};
+function openPg(k){var d=PGS[k];if(!d)return;$("pgT").textContent=d.t;$("pgB").innerHTML=d.b;$("pgB").scrollTop=0;if(!$("pgDlg").open)$("pgDlg").showModal()}
+document.querySelectorAll("[data-page]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();openPg(a.dataset.page)})});
+$("pgB").addEventListener("click",function(e){var a=e.target.closest("[data-page]");if(a){e.preventDefault();openPg(a.dataset.page)}});
+$("pgX").onclick=function(){$("pgDlg").close()};
+function hashCalc(){if(location.hash==="#calculator")openCalc()}
+addEventListener("hashchange",hashCalc);hashCalc();
+$("fLogo").src=$("logo").src;
+document.querySelectorAll("[data-hint]").forEach(function(a){a.addEventListener("click",function(){toast(a.dataset.hint)})});
 $("heroLogo").src=$("logo").src;
 session=ld("aph_session");paintAuth();render();initAdmin();if(session&&unseen())setTimeout(function(){toast(unseen()+" new AKTU notification(s). Tap the bell.")},800);
 </script>
